@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0D0D0D" />
+  <meta name="description" content="Shipcraft keeps every surface in sync, so you never rebuild from scratch." />
+  <title>Shipcraft — Build a real app, fast.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/index.css" />
+</head>
+<body>
+  <main class="page-shell" id="top">
+    <!-- ========================================================
+         LANDING VIEW (HERO & INTERACTIVE CODE STUDIO)
+         ======================================================== -->
+    <div id="landing-view">
+      <section class="cta-band" aria-labelledby="hero-title">
+        <div class="cta-content">
+          <div class="eyebrow"><span class="sparkle" aria-hidden="true">✦</span> Ship Your Idea</div>
+          <h1 id="hero-title"><span>Your next app</span><span><em>/</em> starts now.</span></h1>
+          <p class="intro">Paste your code in the studio to instantly audit architecture, pinpoint vulnerabilities, and generate line-by-line corrected code.</p>
+          <div class="cta-actions">
+            <button class="cta-button" type="button" id="hero-cta-btn">Run AI Review <span class="arrow-circle" aria-hidden="true">↗</span></button>
+            <span class="scroll-note" id="hero-telemetry-note">● Groq AI Engine Ready</span>
+          </div>
+        </div>
+
+        <!-- Interactive Code Studio -->
+        <div class="editor-wrap" id="editor-wrap">
+          <div class="editor-window">
+            <div class="editor-window-bar">
+              <div class="editor-dots" aria-hidden="true">
+                <span class="editor-dot dot-close"></span>
+                <span class="editor-dot dot-min"></span>
+                <span class="editor-dot dot-max"></span>
+              </div>
+              <div class="editor-tab">
+                <span class="editor-tab-spark">✦</span>
+                <span id="editor-tab-label">main.js</span>
+              </div>
+              <div class="editor-bar-right">
+                <select id="hero-language" class="lang-pill-select" aria-label="Select target programming language">
+                  <option value="auto">Auto-detect</option>
+                  <option value="javascript">JavaScript</option>
+                  <option value="typescript">TypeScript</option>
+                  <option value="python">Python</option>
+                  <option value="java">Java</option>
+                  <option value="cpp">C++</option>
+                  <option value="csharp">C#</option>
+                  <option value="rust">Rust</option>
+                  <option value="go">Go</option>
+                  <option value="php">PHP</option>
+                  <option value="sql">SQL</option>
+                </select>
+                <span class="editor-status-badge" id="editor-status-badge">Ready</span>
+              </div>
+            </div>
+
+            <!-- Validation Error Alert Banner -->
+            <div class="editor-error-banner" id="editor-error-banner" style="display: none;" role="alert">
+              <span class="error-icon" aria-hidden="true">⚠️</span>
+              <span class="error-text" id="editor-error-text">Input error: Only programming code is accepted.</span>
+              <button type="button" class="error-close-btn" id="editor-error-close" aria-label="Dismiss error">×</button>
+            </div>
+
+            <div class="editor-body">
+              <div class="editor-gutter" id="editor-gutter" aria-hidden="true">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12</div>
+              <textarea id="hero-code" class="editor-textarea" spellcheck="false" placeholder="// Paste your code here to review and get corrected code...">async function getUserProfile(req, res) {
+  const userId = req.query.id;
+  
+  // Vulnerability: Unparameterized string query
+  const query = "SELECT * FROM users WHERE id = '" + userId + "'";
+  const user = await db.query(query);
+  
+  return res.status(200).json(user);
+}</textarea>
+              <div class="editor-scanline" id="editor-scanline" aria-hidden="true"></div>
+            </div>
+
+            <div class="editor-window-footer">
+              <div class="sample-chips">
+                <button type="button" class="chip-btn" data-sample="sql">✦ SQL Injection</button>
+                <button type="button" class="chip-btn" data-sample="perf">✦ O(N²) Loop</button>
+                <button type="button" class="chip-btn" data-sample="clear">✦ Clear</button>
+              </div>
+              <button type="button" class="editor-run-btn" id="editor-run-btn">
+                <span>Analyze Code</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========================================================
+         RESULT VIEW (SUPER PREMIUM AUDIT REPORT & DIFF VIEW)
+         ======================================================== -->
+    <div id="result-view" class="result-view" aria-live="polite">
+      <!-- Sticky Navigation Bar -->
+      <nav class="result-navbar" aria-label="Review report header">
+        <div class="result-nav-left">
+          <button type="button" class="btn-back-editor" id="btn-back-landing">
+            <span>←</span> Back to Editor
+          </button>
+          <div class="result-nav-title">
+            <strong>Shipcraft</strong> / Architectural Audit
+          </div>
+        </div>
+        <div class="result-nav-right">
+          <span class="report-id-chip" id="result-report-id">Report ID: rev_live</span>
+          <button type="button" class="btn-copy-solution" id="btn-copy-full-code">
+            <span>Copy Full Solution</span> <span class="sparkle">✦</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="result-container">
+        <!-- Executive Telemetry HUD -->
+        <div class="result-hud-grid">
+          <div class="hud-card">
+            <span class="hud-label">Code Quality Score</span>
+            <div class="hud-score-row">
+              <span class="hud-score-number" id="hud-score">—</span>
+              <span class="hud-score-denom">/10</span>
+            </div>
+            <span class="hud-score-badge" id="hud-score-label">Evaluating...</span>
+          </div>
+
+          <div class="hud-card">
+            <span class="hud-label">Syntax Analysis</span>
+            <div class="hud-stat-val" id="hud-syntax">Pass</div>
+            <div class="hud-stat-sub" id="hud-detected-lang">Language: Auto</div>
+          </div>
+
+          <div class="hud-card">
+            <span class="hud-label">Algorithmic Big-O</span>
+            <div class="hud-stat-val" id="hud-complexity">O(1) / O(1)</div>
+            <div class="hud-stat-sub">Runtime & space evaluation</div>
+          </div>
+
+          <div class="hud-card">
+            <span class="hud-label">Security Findings</span>
+            <div class="hud-stat-val" id="hud-security-count">0 Detected</div>
+            <div class="hud-stat-sub" id="hud-security-sub">Static & AST inspection</div>
+          </div>
+        </div>
+
+        <!-- Targeted Code Diffs: Problem Code vs Corrected Code -->
+        <section class="result-diff-section" aria-labelledby="diff-heading">
+          <div class="result-section-header">
+            <p class="result-kicker" id="diff-kicker">Targeted Diagnostics</p>
+            <h2 id="diff-heading" class="result-section-title">Where the problem is &amp; corrected code</h2>
+            <p class="result-section-desc" id="diff-desc">Side-by-side inspection showing the exact lines causing bugs, security threats, or algorithmic bottlenecks alongside production-grade corrected code.</p>
+          </div>
+
+          <div class="diff-cards-stack" id="diff-cards-stack">
+            <!-- Dynamic Diff Cards Injected via JS -->
+          </div>
+        </section>
+
+        <!-- Full Corrected Source Code Solution -->
+        <section class="result-full-section" aria-labelledby="solution-heading">
+          <div class="result-section-header">
+            <p class="result-kicker" id="solution-kicker">Production Ready</p>
+            <h2 id="solution-heading" class="result-section-title">Complete corrected source code</h2>
+            <p class="result-section-desc" id="solution-desc">The fully patched and optimized implementation with all syntax errors, vulnerabilities, and inefficiencies resolved.</p>
+          </div>
+
+          <div class="full-solution-card">
+            <div class="full-solution-header">
+              <div class="full-solution-tab">
+                <span class="sparkle">✦</span>
+                <span id="full-solution-filename">solution.corrected.js</span>
+              </div>
+              <button type="button" class="btn-copy-solution" id="btn-copy-full-inner">Copy Code ↗</button>
+            </div>
+            <div class="full-solution-body">
+              <pre class="full-solution-code"><code id="full-solution-code">// Corrected solution will appear here...</code></pre>
+            </div>
+          </div>
+        </section>
+
+        <div class="result-bottom-actions">
+          <button type="button" class="btn-back-editor" id="btn-back-bottom">← Back to Editor &amp; Modify</button>
+          <button type="button" class="btn-copy-solution" id="btn-copy-bottom">Copy Corrected Code ↗</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================
+       DIAGNOSTIC SCANNING OVERLAY
+       ======================================================== -->
+    <div class="scan-overlay" id="scan-overlay" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="scan-card">
+        <div class="scan-radar">
+          <div class="scan-pulse-dot"></div>
+        </div>
+        <h3>Auditing Codebase</h3>
+        <p class="scan-status-text" id="scan-status-text">Parsing syntax &amp; AST structure...</p>
+        <div class="scan-progress-bar">
+          <div class="scan-progress-fill" id="scan-progress-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================
+       FOOTER (PRESERVED 100%)
+       ======================================================== -->
+    <footer class="footer" aria-label="Shipcraft footer">
+      <div class="footer-grid">
+        <section class="brand-block reveal">
+          <a class="brand-lockup" href="#top" aria-label="Shipcraft home">
+            <span class="sail-mark" aria-hidden="true"></span>
+            <span>shipcraft</span>
+          </a>
+          <p class="brand-blurb">Shipcraft keeps every surface in sync,<br />so you never rebuild from scratch.</p>
+          <nav class="socials" aria-label="Social links">
+            <a href="#footer" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9v9M6 6.2v.1M10.5 18v-5.2a3.4 3.4 0 0 1 6.8 0V18M10.5 9v9" stroke-linecap="round"/><path d="M17.3 18v-5.4" stroke-linecap="round"/></svg>
+            </a>
+            <a href="#footer" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.3"/><circle cx="16.7" cy="7.4" r=".75" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="#footer" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 8.5a2.1 2.1 0 0 0-1.5-1.5C16.8 6.6 12 6.6 12 6.6s-4.8 0-6.1.4a2.1 2.1 0 0 0-1.5 1.5A21.6 21.6 0 0 0 4 12a21.6 21.6 0 0 0 .4 3.5 2.1 2.1 0 0 0 1.5 1.5c1.3.4 6.1.4 6.1.4s4.8 0 6.1-.4a2.1 2.1 0 0 0 1.5-1.5A21.6 21.6 0 0 0 20 12a21.6 21.6 0 0 0-.4-3.5Z"/><path d="m10.2 9.6 4.2 2.4-4.2 2.4V9.6Z" fill="currentColor" stroke="none"/></svg>
+            </a>
+          </nav>
+        </section>
+
+        <nav class="footer-col reveal" aria-label="Product">
+          <h2>Product</h2>
+          <ul><li><a href="#footer">Preview</a></li><li><a href="#footer">Features</a></li><li><a href="#footer">How it works</a></li><li><a href="#footer">Developers</a></li></ul>
+        </nav>
+        <nav class="footer-col reveal" aria-label="Resources">
+          <h2>Resources</h2>
+          <ul><li><a href="#footer">Blog</a></li><li><a href="#footer">Documentation</a></li><li><a href="#footer">Videos</a></li><li><a href="#footer">Community</a></li></ul>
+        </nav>
+        <nav class="footer-col reveal" aria-label="Company">
+          <h2>Company</h2>
+          <ul><li><a href="#footer">Contact</a></li><li><a href="#footer">Privacy</a></li><li><a href="#footer">Terms of Service</a></li></ul>
+        </nav>
+        <section class="newsletter reveal" id="newsletter">
+          <h2>Subscribe to our newsletter</h2>
+          <form class="newsletter-form" novalidate>
+            <label class="sr-only" for="email">Email address</label>
+            <input id="email" name="email" type="email" placeholder="jane@shipcraft.example" autocomplete="email" required />
+            <button type="submit" aria-label="Subscribe"><span aria-hidden="true">↗</span></button>
+          </form>
+          <p class="newsletter-note" aria-live="polite">Unsubscribe anytime</p>
+        </section>
+      </div>
+
+      <div class="footer-bottom" id="footer">
+        <div class="hands-wrap" aria-hidden="true">
+          <img class="hand hand-left" src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/4c029f38-d0a0-46d1-9ebc-3edcdaa11fc1.png" alt="" />
+          <img class="hand hand-right" src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/7eba3f06-a99e-44b8-bd46-7ccfaf6b2363.png" alt="" />
+        </div>
+        <div class="legal-line">©2026&nbsp; / &nbsp;Shipcraft&nbsp; / &nbsp;Build a real app, fast.</div>
+        <div class="wordmark" aria-hidden="true"><span>Shipcraft</span></div>
+      </div>
+    </footer>
+  </main>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "ai-code-review-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Production-Grade AI Code Review Assistant - Full Stack Architecture",
+  "scripts": {
+    "dev": "node dev.js",
+    "start": "node dev.js",
+    "backend": "npm run dev --prefix backend",
+    "frontend": "npm run dev --prefix frontend",
+    "test": "node backend/tests/runTests.js",
+    "test:unit": "node backend/tests/unit/validation.test.js",
+    "test:integration": "node backend/tests/integration/review.test.js"
+  }
+}
